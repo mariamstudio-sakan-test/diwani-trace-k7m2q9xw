@@ -56,7 +56,7 @@ nav a.on{background:var(--rose);color:#fff;border-color:var(--rose)}
  <div class="credit">الكراسة: إعداد أحمد علي الأحمدي<br>منتدى الخطاطين العرب</div>
 </div>
 <div id="zw"><div id="pages"></div></div>
-<div class="hint">القلم أو إصبع واحد يكتب. بإصبعين كبّر الصفحة وحرّكها، وزر «١٠٠٪» يرجّعها للحجم العادي. «تمرير» يخلي الإصبع يحرك الصفحة بس. لو بتستخدم قلم، الإصبع بيحرك الصفحة. كتابتك محفوظة على جهازك.</div>
+<div class="hint">القلم أو إصبع واحد يكتب. بإصبعين كبّر الصفحة وحرّكها، وزر «١٠٠٪» يرجّعها للحجم العادي. اسحب بإصبعين يمين أو شمال لتغيير الصفحة. «تمرير» يخلي الإصبع يحرك الصفحة بس. لو بتستخدم قلم، الإصبع بيحرك الصفحة. كتابتك محفوظة على جهازك.</div>
 <nav id="nav"></nav>
 <script>
 const N=18, KEY='diwani-trace-v1', SKEY='diwani-trace-snap';
@@ -178,6 +178,11 @@ document.querySelectorAll('.sw').forEach(b=>b.onclick=()=>{color=b.dataset.c;doc
 /* two fingers: pinch to zoom the pages and pan; one finger / pen writes */
 ['gesturestart','gesturechange','gestureend'].forEach(t=>document.addEventListener(t,e=>e.preventDefault(),{passive:false}));
 const zw=$('zw'),pagesDiv=$('pages');let zoom=1,pinch=null,pan=null;
+/* swipe between pages (only when not zoomed): one finger when it is not writing, or two fingers sideways */
+function goPage(k){const i=Math.max(0,Math.min(N-1,activePage+k));if(i===activePage)return;pages[i].d.scrollIntoView({behavior:'smooth',block:'start'});history.replaceState(null,'','#'+(i+1))}
+let sw1=null,sw2=null;
+const swOK=ts=>zoom===1&&ts&&ts.target&&ts.target.closest&&ts.target.closest('#pages');
+const isHoriz=(dx,dy)=>Math.abs(dx)>60&&Math.abs(dx)>1.6*Math.abs(dy);
 const cen=ts=>{let x=0,y=0;for(const t of ts){x+=t.clientX;y+=t.clientY}return{x:x/ts.length,y:y/ts.length}};
 const dist=ts=>Math.hypot(ts[0].clientX-ts[1].clientX,ts[0].clientY-ts[1].clientY);
 function setZoom(nz,px,py,cx,cy){
@@ -193,17 +198,25 @@ function setZoom(nz,px,py,cx,cy){
 }
 const penScroll=e=>penSeen&&draw&&e.touches.length==1&&e.target&&e.target.tagName==='CANVAS';
 document.addEventListener('touchstart',e=>{
-  if(e.touches.length>=2){e.preventDefault();const c=cen(e.touches);pinch={d:dist(e.touches),x:c.x,y:c.y};pan=null}
-  else if(penScroll(e)){pan={x:e.touches[0].clientX,y:e.touches[0].clientY}}},{passive:false});
+  if(e.touches.length>=2){e.preventDefault();const c=cen(e.touches);pinch={d:dist(e.touches),x:c.x,y:c.y};pan=null;sw1=null;
+    sw2=swOK(e)?{x0:c.x,y0:c.y,x:c.x,y:c.y,d0:pinch.d,d:pinch.d}:null}
+  else{sw2=null;sw1=(swOK(e)&&(!draw||penSeen))?{x0:e.touches[0].clientX,y0:e.touches[0].clientY,x:e.touches[0].clientX,y:e.touches[0].clientY}:null;
+    if(penScroll(e)){pan={x:e.touches[0].clientX,y:e.touches[0].clientY}}}},{passive:false});
 document.addEventListener('touchmove',e=>{
   if(e.touches.length>=2){e.preventDefault();const c=cen(e.touches),d=dist(e.touches);
     if(!pinch)pinch={d,x:c.x,y:c.y};
-    setZoom(zoom*(d/pinch.d),pinch.x,pinch.y,c.x,c.y);pinch={d,x:c.x,y:c.y}}
+    setZoom(zoom*(d/pinch.d),pinch.x,pinch.y,c.x,c.y);pinch={d,x:c.x,y:c.y};if(sw2){sw2.x=c.x;sw2.y=c.y;sw2.d=d}}
+  else if(sw1&&zoom===1&&e.touches.length==1){const t=e.touches[0];sw1.x=t.clientX;sw1.y=t.clientY;
+    if(isHoriz(sw1.x-sw1.x0,sw1.y-sw1.y0)||Math.abs(sw1.x-sw1.x0)>25&&Math.abs(sw1.x-sw1.x0)>2*Math.abs(sw1.y-sw1.y0)){e.preventDefault();sw1.on=true}
+    else if(pan&&penScroll(e)){e.preventDefault();zw.scrollLeft-=t.clientX-pan.x;window.scrollBy({top:pan.y-t.clientY,behavior:'instant'});pan={x:t.clientX,y:t.clientY}}}
   else if(pan&&penScroll(e)){e.preventDefault();const t=e.touches[0];zw.scrollLeft-=t.clientX-pan.x;window.scrollBy({top:pan.y-t.clientY,behavior:'instant'});pan={x:t.clientX,y:t.clientY}}},{passive:false});
 document.addEventListener('touchend',e=>{
+  if(sw2&&e.touches.length<2){const r=sw2.d/sw2.d0,dx=sw2.x-sw2.x0,dy=sw2.y-sw2.y0;
+    if(zoom===1&&Math.abs(r-1)<.2&&isHoriz(dx,dy))goPage(dx<0?1:-1);sw2=null}
+  if(sw1&&e.touches.length==0){const dx=sw1.x-sw1.x0,dy=sw1.y-sw1.y0;if(zoom===1&&isHoriz(dx,dy))goPage(dx<0?1:-1);sw1=null}
   if(e.touches.length>=2){const c=cen(e.touches);pinch={d:dist(e.touches),x:c.x,y:c.y}}else pinch=null;
   pan=(e.touches.length==1&&penScroll(e))?{x:e.touches[0].clientX,y:e.touches[0].clientY}:null},{passive:false});
-document.addEventListener('touchcancel',()=>{pinch=null;pan=null});
+document.addEventListener('touchcancel',()=>{pinch=null;pan=null;sw1=null;sw2=null});
 $('zoomreset').onclick=()=>{const r=pagesDiv.getBoundingClientRect();setZoom(1,innerWidth/2,innerHeight/2,innerWidth/2,innerHeight/2)};
 const h=parseInt(location.hash.slice(1));if(h>=1&&h<=N)setTimeout(()=>pages[h-1].d.scrollIntoView(),60);
 </script></body></html>
