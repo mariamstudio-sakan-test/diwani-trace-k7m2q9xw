@@ -51,12 +51,12 @@ nav a.on{background:var(--rose);color:#fff;border-color:var(--rose)}
 <div id="head">
  <div class="brand">MARIAM STUDIO</div>
  <h1>سُلَّم الحروف في الخط الديواني</h1>
- <div class="sub">دفتر تدريب تفاعلي: اكتبي فوق الحروف الباهتة</div>
+ <div class="sub">دفتر تدريب تفاعلي: اكتب فوق الحروف الباهتة</div>
  <div class="line"></div>
  <div class="credit">الكراسة: إعداد أحمد علي الأحمدي<br>منتدى الخطاطين العرب</div>
 </div>
 <div id="zw"><div id="pages"></div></div>
-<div class="hint">القلم أو إصبع واحد يكتب. بإصبعين كبّري الصفحة وحرّكيها، وزر «١٠٠٪» يرجّعها للحجم العادي. «تمرير» يخلي الإصبع يحرك الصفحة بس. لو بتستخدمي قلم، الإصبع بيحرك الصفحة. كتابتك محفوظة على جهازك.</div>
+<div class="hint">القلم أو إصبع واحد يكتب. بإصبعين كبّر الصفحة وحرّكها، وزر «١٠٠٪» يرجّعها للحجم العادي. «تمرير» يخلي الإصبع يحرك الصفحة بس. لو بتستخدم قلم، الإصبع بيحرك الصفحة. كتابتك محفوظة على جهازك.</div>
 <nav id="nav"></nav>
 <script>
 const N=18, KEY='diwani-trace-v1', SKEY='diwani-trace-snap';
@@ -169,7 +169,7 @@ const io2=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){activ
 pages.forEach(p=>io2.observe(p.d));
 
 $('undo').onclick=()=>{const P=pages[activePage];P.strokes.pop();P.redraw();store[activePage]=P.strokes;saveAll()};
-$('clear').onclick=()=>{const P=pages[activePage];if(P.strokes.length&&confirm('تمسحي كتابتك في الصفحة دي؟')){P.strokes=[];P.redraw();store[activePage]=[];saveAll()}};
+$('clear').onclick=()=>{const P=pages[activePage];if(P.strokes.length&&confirm('تمسح كتابتك في الصفحة دي؟')){P.strokes=[];P.redraw();store[activePage]=[];saveAll()}};
 $('mode').onclick=()=>{draw=!draw;$('mode').textContent=draw?'✍️ كتابة':'🖐 تمرير';$('mode').classList.toggle('on',draw);document.body.classList.toggle('scroll',!draw)};
 const setSnap=v=>{snap=v;$('snap').classList.toggle('on',snap);try{localStorage.setItem(SKEY,snap?'1':'0')}catch(e){}if(snap)pages.forEach(p=>p.loaded&&buildGuide(p))};
 $('snap').onclick=()=>setSnap(!snap);setSnap(snap);
