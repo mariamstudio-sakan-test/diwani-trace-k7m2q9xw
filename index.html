@@ -2,84 +2,172 @@
 <html lang="ar" dir="rtl"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
-<title>سُلَّم الحروف في الخط الديواني - تدريب</title>
+<meta name="theme-color" content="#fff6f3">
+<title>سُلَّم الحروف في الخط الديواني | Mariam studio</title>
 <style>
-:root{--rose:#a8584a;--rose-l:#d4a5a0}
+:root{--rose:#a8584a;--rose-l:#d4a5a0;--ink:#4a3a33}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html{scroll-behavior:smooth}
-html,body{margin:0;background:#f3ebe7;font-family:"Noto Naskh Arabic","Geeza Pro","Segoe UI",Tahoma,sans-serif;color:#4a3a33}
-#tools{position:sticky;top:0;z-index:20;background:rgba(255,246,243,.96);border-bottom:2px solid var(--rose-l);padding:6px 8px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:center}
-#tools button,#tools select{font:inherit;font-family:"Noto Kufi Arabic","Geeza Pro",sans-serif;font-size:13px;padding:6px 12px;border:1.5px solid var(--rose-l);border-radius:999px;background:#fff;color:var(--rose)}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+html,body{margin:0;background:#f3ebe7;font-family:"Noto Naskh Arabic","Geeza Pro","Segoe UI",Tahoma,sans-serif;color:var(--ink)}
+#tools{position:sticky;top:0;z-index:20;background:rgba(255,246,243,.97);border-bottom:2px solid var(--rose-l);padding:7px 8px;display:flex;gap:7px;align-items:center;overflow-x:auto;white-space:nowrap;direction:rtl;scrollbar-width:none}
+#tools::-webkit-scrollbar,nav::-webkit-scrollbar{display:none}
+#tools button,#tools select{flex:0 0 auto;font-family:"Noto Kufi Arabic","Geeza Pro",sans-serif;font-size:13px;height:34px;padding:0 13px;border:1.5px solid var(--rose-l);border-radius:999px;background:#fff;color:var(--rose)}
 #tools button:active{background:#f6e3df}
 #tools button.on{background:var(--rose);color:#fff;border-color:var(--rose)}
-.sw{width:26px;height:26px;padding:0!important;border:2px solid #fff!important;box-shadow:0 0 0 1px #999}
-.sw.on{box-shadow:0 0 0 3px var(--rose)!important;background-clip:padding-box}
-#app{max-width:900px;margin:0 auto;padding:10px 8px 90px}
-#brand{font-size:13px;line-height:1.7;text-align:center;margin:4px 0 10px;color:#6b5249}
-.pg{position:relative;background:#fff;box-shadow:0 2px 10px #0002;line-height:0;margin:0 0 14px;aspect-ratio:1000/1413;scroll-margin-top:56px}
+#tools .sep{flex:0 0 1px;height:22px;background:var(--rose-l)}
+#tools .sw{width:30px;padding:0;border:3px solid #fff;box-shadow:0 0 0 1.5px #b9a29d}
+#tools .sw.on{box-shadow:0 0 0 2.5px var(--rose)}
+#head{text-align:center;padding:22px 14px 16px;background:linear-gradient(#fbe9e5,#f3ebe7)}
+#head .brand{font-family:"Noto Kufi Arabic","Geeza Pro",sans-serif;font-size:12px;letter-spacing:.14em;color:var(--rose);direction:ltr}
+#head h1{margin:6px 0 4px;font-size:25px;line-height:1.5;color:#6b3f35;font-weight:700}
+#head .sub{font-size:14px;color:#7a625a}
+#head .line{width:64px;height:2px;background:var(--rose-l);margin:12px auto}
+#head .credit{font-size:13px;color:#6b5249;line-height:1.8}
+#pages{max-width:1000px;margin:0 auto}
+.pg{position:relative;width:100%;background:#fff;line-height:0;margin:0 0 10px;aspect-ratio:1000/1413;scroll-margin-top:50px;box-shadow:0 1px 0 #e6d6d1,0 -1px 0 #e6d6d1}
 .pg img{width:100%;height:100%;display:block;pointer-events:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 .pg canvas{position:absolute;left:0;top:0;width:100%;height:100%;touch-action:none}
-body.scroll .pg canvas{touch-action:pan-y}
-.hint{font-size:12.5px;color:#7a625a;text-align:center;margin:6px 0 12px;line-height:1.7}
-nav{position:fixed;bottom:0;left:0;right:0;background:rgba(255,246,243,.96);border-top:2px solid var(--rose-l);display:flex;gap:6px;overflow-x:auto;padding:8px 8px calc(8px + env(safe-area-inset-bottom));z-index:20;direction:rtl}
+body.scroll .pg canvas{pointer-events:none}
+.hint{font-size:12.5px;color:#7a625a;text-align:center;margin:12px 16px 100px;line-height:1.8}
+nav{position:fixed;bottom:0;left:0;right:0;background:rgba(255,246,243,.97);border-top:2px solid var(--rose-l);display:flex;gap:6px;overflow-x:auto;padding:8px 8px calc(8px + env(safe-area-inset-bottom));z-index:20;direction:rtl;scrollbar-width:none}
 nav a{flex:0 0 auto;padding:6px 14px;border-radius:999px;background:#fff;border:1.5px solid var(--rose-l);color:var(--rose);font-size:13px;text-decoration:none;font-family:"Noto Kufi Arabic","Geeza Pro",sans-serif;white-space:nowrap}
 nav a.on{background:var(--rose);color:#fff;border-color:var(--rose)}
-</style></head><body class="scroll">
+</style></head><body>
 <div id="tools">
+ <button id="mode" class="on">✍️ كتابة</button>
+ <button id="snap">🧲 القلم يتتبّع الحروف</button>
  <button id="undo">تراجع</button>
  <button id="clear">مسح الصفحة</button>
- <button id="mode">🖐 تمرير</button>
+ <span class="sep"></span>
  <button class="sw on" data-c="#1b3a8a" style="background:#1b3a8a" aria-label="أزرق"></button>
  <button class="sw" data-c="#111" style="background:#111" aria-label="أسود"></button>
  <button class="sw" data-c="#b3123a" style="background:#b3123a" aria-label="أحمر"></button>
  <select id="sz" aria-label="سمك الخط"></select>
 </div>
-<div id="app">
- <div id="brand">تدريب شخصي على كراسة «سُلَّم الحروف في الخط الديواني»<br>إعداد: أحمد علي الأحمدي، منتدى الخطاطين العرب</div>
- <div id="pages"></div>
- <div class="hint">القلم يكتب دايمًا. بإصبعك: اضغطي «تمرير / كتابة» للتبديل بين تحريك الصفحة والكتابة. كتابتك محفوظة على جهازك.</div>
+<div id="head">
+ <div class="brand">MARIAM STUDIO</div>
+ <h1>سُلَّم الحروف في الخط الديواني</h1>
+ <div class="sub">دفتر تدريب تفاعلي: اكتبي فوق الحروف الباهتة</div>
+ <div class="line"></div>
+ <div class="credit">الكراسة: إعداد أحمد علي الأحمدي<br>منتدى الخطاطين العرب</div>
 </div>
+<div id="pages"></div>
+<div class="hint">القلم أو إصبع واحد يكتب. بإصبعين تحركي الصفحة، أو اضغطي «تمرير». لو بتستخدمي قلم، الإصبع بيحرك الصفحة بس. كتابتك محفوظة على جهازك.</div>
 <nav id="nav"></nav>
 <script>
-const N=18, KEY='diwani-trace-v1';
+const N=18, KEY='diwani-trace-v1', SKEY='diwani-trace-snap';
 const AR='٠١٢٣٤٥٦٧٨٩', ar=n=>String(n).replace(/\d/g,d=>AR[d]);
 const store=(()=>{try{return JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){return{}}})();
 const saveAll=()=>{try{localStorage.setItem(KEY,JSON.stringify(store))}catch(e){}};
-let color='#1b3a8a',width=2,draw=false,cur=null,curPage=0,activePage=0;
+let color='#1b3a8a',width=2,draw=true,snap=localStorage.getItem(SKEY)==='1',penSeen=false;
+let cur=null,curP=null,activePage=0;
+const touches=new Map();let scrolling=false,lastAvg=0;
 const SIZES=[1,1.5,2,3,4,5.5,7];
-const sz=document.getElementById('sz');
-SIZES.forEach((w,i)=>{const o=document.createElement('option');o.value=w;o.textContent='سمك '+ar(i+1);if(i==2)o.selected=true;sz.appendChild(o)});
+const $=id=>document.getElementById(id);
+const sz=$('sz');SIZES.forEach((w,i)=>{const o=document.createElement('option');o.value=w;o.textContent='سمك '+ar(i+1);if(i==2)o.selected=true;sz.appendChild(o)});
 sz.onchange=()=>width=+sz.value;
-const pages=[],pagesEl=document.getElementById('pages'),nav=document.getElementById('nav');
-function seg(ctx,cv,s){const p=s.p;ctx.strokeStyle=s.c;ctx.lineWidth=s.w*cv.width/900;ctx.lineCap='round';ctx.lineJoin='round';ctx.globalAlpha=.9;ctx.beginPath();ctx.moveTo(p[0][0]*cv.width,p[0][1]*cv.height);if(p.length==1)ctx.lineTo(p[0][0]*cv.width+.01,p[0][1]*cv.height);for(let i=1;i<p.length;i++){const m=[(p[i-1][0]+p[i][0])/2,(p[i-1][1]+p[i][1])/2];ctx.quadraticCurveTo(p[i-1][0]*cv.width,p[i-1][1]*cv.height,m[0]*cv.width,m[1]*cv.height)}const l=p[p.length-1];ctx.lineTo(l[0]*cv.width,l[1]*cv.height);ctx.stroke()}
+const pagesEl=$('pages'),nav=$('nav'),pages=[];
+
+/* ---- guide mask + nearest-guide lookup (for the "pen follows the letters" option) ---- */
+const GW=500;
+function buildGuide(P){
+  if(P.guide||!P.img.naturalWidth)return;
+  const GH=Math.round(GW*P.img.naturalHeight/P.img.naturalWidth);
+  const c=document.createElement('canvas');c.width=GW;c.height=GH;
+  const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(P.img,0,0,GW,GH);
+  const d=x.getImageData(0,0,GW,GH).data,n=GW*GH;
+  const mask=new Uint8Array(n),bad=new Uint8Array(n);
+  for(let i=0;i<n;i++){const r=d[i*4],g=d[i*4+1],b=d[i*4+2];const l=(r+g+b)/3,s=Math.max(r,g,b)-Math.min(r,g,b);
+    if(l<115||s>=38)bad[i]=1;else if(l<=240&&s<30)mask[i]=1}
+  // keep mask away from dark / coloured ink (model letters, frame)
+  const bd=new Uint8Array(n);
+  for(let y=0;y<GH;y++)for(let xx=0;xx<GW;xx++){if(!bad[y*GW+xx])continue;
+    for(let dy=-3;dy<=3;dy++){const yy=y+dy;if(yy<0||yy>=GH)continue;for(let dx=-3;dx<=3;dx++){const x2=xx+dx;if(x2>=0&&x2<GW)bd[yy*GW+x2]=1}}}
+  for(let i=0;i<n;i++)if(bd[i])mask[i]=0;
+  // drop long horizontal runs (ruled lines)
+  for(let y=0;y<GH;y++){let s=-1;for(let xx=0;xx<=GW;xx++){const on=xx<GW&&mask[y*GW+xx];if(on&&s<0)s=xx;if(!on&&s>=0){if(xx-s>=70)for(let k=s;k<xx;k++)mask[y*GW+k]=0;s=-1}}}
+  // remove tiny specks
+  // nearest mask pixel (two-pass chamfer, stores source index)
+  const INF=1e9,dist=new Float32Array(n),src=new Int32Array(n).fill(-1);
+  for(let i=0;i<n;i++){if(mask[i]){dist[i]=0;src[i]=i}else dist[i]=INF}
+  const relax=(i,j,w)=>{if(j<0||j>=n)return;const v=dist[j]+w;if(v<dist[i]){dist[i]=v;src[i]=src[j]}};
+  for(let y=0;y<GH;y++)for(let xx=0;xx<GW;xx++){const i=y*GW+xx;
+    if(xx>0)relax(i,i-1,1);if(y>0){relax(i,i-GW,1);if(xx>0)relax(i,i-GW-1,1.414);if(xx<GW-1)relax(i,i-GW+1,1.414)}}
+  for(let y=GH-1;y>=0;y--)for(let xx=GW-1;xx>=0;xx--){const i=y*GW+xx;
+    if(xx<GW-1)relax(i,i+1,1);if(y<GH-1){relax(i,i+GW,1);if(xx<GW-1)relax(i,i+GW+1,1.414);if(xx>0)relax(i,i+GW-1,1.414)}}
+  P.guide={GW,GH,mask,dist,src};
+}
+function snapPt(P,p){
+  const g=P.guide;if(!g)return p;
+  const gx=Math.min(g.GW-1,Math.max(0,Math.round(p[0]*g.GW))),gy=Math.min(g.GH-1,Math.max(0,Math.round(p[1]*g.GH)));
+  const i=gy*g.GW+gx;const s=g.src[i];if(s<0)return p;
+  const R=26*g.GW/1000;if(g.dist[i]>R*1.0)return p;
+  let sx=s%g.GW,sy=(s/g.GW)|0,cx=0,cy=0,cn=0;
+  for(let dy=-5;dy<=5;dy++){const yy=sy+dy;if(yy<0||yy>=g.GH)continue;for(let dx=-5;dx<=5;dx++){const xx=sx+dx;if(xx<0||xx>=g.GW)continue;if(g.mask[yy*g.GW+xx]){cx+=xx;cy+=yy;cn++}}}
+  if(cn){sx=cx/cn;sy=cy/cn}
+  const k=0.7*(1-g.dist[i]/(R*1.15));
+  return [p[0]+(sx/g.GW-p[0])*k, p[1]+(sy/g.GH-p[1])*k];
+}
+
+/* ---- drawing ---- */
+function setup(ctx,cv,s){ctx.strokeStyle=s.c;ctx.fillStyle=s.c;ctx.lineWidth=s.w*cv.width/900;ctx.lineCap='round';ctx.lineJoin='round';ctx.globalAlpha=.92}
+function seg(P,s){const ctx=P.ctx,cv=P.cv,p=s.p;setup(ctx,cv,s);ctx.beginPath();ctx.moveTo(p[0][0]*cv.width,p[0][1]*cv.height);
+  if(p.length==1){ctx.lineTo(p[0][0]*cv.width+.01,p[0][1]*cv.height)}
+  for(let i=1;i<p.length;i++){const m=[(p[i-1][0]+p[i][0])/2,(p[i-1][1]+p[i][1])/2];ctx.quadraticCurveTo(p[i-1][0]*cv.width,p[i-1][1]*cv.height,m[0]*cv.width,m[1]*cv.height)}
+  const l=p[p.length-1];ctx.lineTo(l[0]*cv.width,l[1]*cv.height);ctx.stroke()}
+function live(P,s){const ctx=P.ctx,cv=P.cv,p=s.p,n=p.length;setup(ctx,cv,s);ctx.beginPath();
+  if(n==1){ctx.moveTo(p[0][0]*cv.width,p[0][1]*cv.height);ctx.lineTo(p[0][0]*cv.width+.01,p[0][1]*cv.height)}
+  else{const a=n>2?[(p[n-3][0]+p[n-2][0])/2,(p[n-3][1]+p[n-2][1])/2]:p[0],b=[(p[n-2][0]+p[n-1][0])/2,(p[n-2][1]+p[n-1][1])/2];
+    ctx.moveTo(a[0]*cv.width,a[1]*cv.height);ctx.quadraticCurveTo(p[n-2][0]*cv.width,p[n-2][1]*cv.height,b[0]*cv.width,b[1]*cv.height)}
+  ctx.stroke()}
+
 for(let i=0;i<N;i++){
- const d=document.createElement('div');d.className='pg';d.id='s'+(i+1);
- const img=document.createElement('img');img.alt='';
- const cv=document.createElement('canvas');
- d.append(img,cv);pagesEl.appendChild(d);
- const P={i,d,img,cv,ctx:cv.getContext('2d'),strokes:store[i]||[],loaded:false};
- P.size=()=>{const r=d.getBoundingClientRect();const k=window.devicePixelRatio||1;cv.width=Math.round(r.width*k);cv.height=Math.round(r.height*k);P.redraw()};
- P.redraw=()=>{P.ctx.clearRect(0,0,cv.width,cv.height);P.strokes.forEach(s=>seg(P.ctx,cv,s))};
- P.load=()=>{if(P.loaded)return;P.loaded=true;window.PG=window.PG||{};const set=()=>{img.src=PG[i+1]};if(PG[i+1])return set();const s=document.createElement('script');s.src='p'+String(i+1).padStart(2,'0')+'.js';s.onload=set;document.head.appendChild(s)};
- const pt=e=>{const r=cv.getBoundingClientRect();return[(e.clientX-r.left)/r.width,(e.clientY-r.top)/r.height]};
- cv.addEventListener('pointerdown',e=>{if(!draw&&e.pointerType!='pen')return;e.preventDefault();cv.setPointerCapture(e.pointerId);cur={c:color,w:width,p:[pt(e)]};P.strokes.push(cur);curPage=i;P.redraw()});
- cv.addEventListener('pointermove',e=>{if(!cur||curPage!=i)return;e.preventDefault();const ev=e.getCoalescedEvents?e.getCoalescedEvents():[e];(ev.length?ev:[e]).forEach(x=>cur.p.push(pt(x)));P.redraw()});
- const end=()=>{if(cur&&curPage==i){cur=null;store[i]=P.strokes;saveAll()}};
- cv.addEventListener('pointerup',end);cv.addEventListener('pointercancel',end);
- cv.addEventListener('touchmove',e=>{if(cur)e.preventDefault()},{passive:false});
- img.onload=P.size;
- pages.push(P);
- const a=document.createElement('a');a.href='#s'+(i+1);a.textContent=i==0?'الغلاف':'صفحة '+ar(i+1);a.onclick=e=>{e.preventDefault();d.scrollIntoView({behavior:'smooth',block:'start'});history.replaceState(null,'','#'+(i+1))};nav.appendChild(a);P.nav=a;
+  const d=document.createElement('div');d.className='pg';d.id='s'+(i+1);
+  const img=document.createElement('img');img.alt='';
+  const cv=document.createElement('canvas');d.append(img,cv);pagesEl.appendChild(d);
+  const P={i,d,img,cv,ctx:cv.getContext('2d'),strokes:store[i]||[],loaded:false,guide:null};
+  P.size=()=>{const r=d.getBoundingClientRect(),k=window.devicePixelRatio||1;cv.width=Math.round(r.width*k);cv.height=Math.round(r.height*k);P.redraw()};
+  P.redraw=()=>{P.ctx.clearRect(0,0,cv.width,cv.height);P.strokes.forEach(s=>seg(P,s))};
+  P.load=()=>{if(P.loaded)return;P.loaded=true;window.PG=window.PG||{};const set=()=>{img.src=PG[i+1]};if(PG[i+1])return set();const s=document.createElement('script');s.src='p'+String(i+1).padStart(2,'0')+'.js';s.onload=set;document.head.appendChild(s)};
+  img.onload=()=>{P.size();if(snap)buildGuide(P)};
+  const pt=e=>{const r=cv.getBoundingClientRect();return[(e.clientX-r.left)/r.width,(e.clientY-r.top)/r.height]};
+  const add=(e,first)=>{let p=pt(e);if(snap){buildGuide(P);p=snapPt(P,p)}
+    if(!first&&cur.p.length){const q=cur.p[cur.p.length-1];if(Math.hypot((p[0]-q[0])*cv.width,(p[1]-q[1])*cv.height)<1.2*(window.devicePixelRatio||1))return false}
+    cur.p.push(p);return true};
+  cv.addEventListener('pointerdown',e=>{
+    if(e.pointerType==='pen')penSeen=true;
+    if(e.pointerType==='touch'){
+      touches.set(e.pointerId,{x:e.clientX,y:e.clientY});
+      if(touches.size>=2||penSeen){ // finger scrolls
+        if(cur&&curP===P&&cur.touch){const j=P.strokes.indexOf(cur);if(j>=0)P.strokes.splice(j,1);cur=null;P.redraw()}
+        scrolling=true;lastAvg=[...touches.values()].reduce((a,t)=>a+t.y,0)/touches.size;cv.setPointerCapture(e.pointerId);e.preventDefault();return}
+    }
+    e.preventDefault();cv.setPointerCapture(e.pointerId);
+    cur={c:color,w:width,p:[],touch:e.pointerType==='touch'};curP=P;add(e,true);P.strokes.push(cur);live(P,cur)});
+  cv.addEventListener('pointermove',e=>{
+    if(e.pointerType==='touch'&&touches.has(e.pointerId)){touches.set(e.pointerId,{x:e.clientX,y:e.clientY});
+      if(scrolling){e.preventDefault();const a=[...touches.values()].reduce((s,t)=>s+t.y,0)/touches.size;window.scrollBy({top:lastAvg-a,behavior:'instant'});lastAvg=a;return}}
+    if(!cur||curP!==P||e.pointerType==='touch'&&scrolling)return;e.preventDefault();
+    const ev=e.getCoalescedEvents?e.getCoalescedEvents():[e];(ev.length?ev:[e]).forEach(x=>{if(add(x,false))live(P,cur)})});
+  const end=e=>{if(e.pointerType==='touch'){touches.delete(e.pointerId);if(!touches.size)scrolling=false}
+    if(cur&&curP===P&&!(e.pointerType==='touch'&&scrolling)){const s=cur;cur=null;if(s.p.length>=1){P.redraw();store[i]=P.strokes;saveAll()}}};
+  cv.addEventListener('pointerup',end);cv.addEventListener('pointercancel',end);
+  cv.addEventListener('touchmove',e=>{if(draw)e.preventDefault()},{passive:false});
+  pages.push(P);
+  const a=document.createElement('a');a.href='#s'+(i+1);a.textContent=i==0?'الغلاف':'صفحة '+ar(i+1);
+  a.onclick=e=>{e.preventDefault();d.scrollIntoView({behavior:'smooth',block:'start'});history.replaceState(null,'','#'+(i+1))};nav.appendChild(a);P.nav=a;
 }
 addEventListener('resize',()=>pages.forEach(p=>p.loaded&&p.size()));
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const P=pages[+e.target.id.slice(1)-1];P.load()}}),{rootMargin:'1500px 0px'});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)pages[+e.target.id.slice(1)-1].load()}),{rootMargin:'1800px 0px'});
 pages.forEach(p=>io.observe(p.d));
 const io2=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){activePage=+e.target.id.slice(1)-1;pages.forEach(p=>p.nav.classList.toggle('on',p.i==activePage));const a=pages[activePage].nav;nav.scrollTo({left:a.offsetLeft-nav.clientWidth/2+a.offsetWidth/2,behavior:'smooth'})}}),{rootMargin:'-45% 0px -50% 0px'});
 pages.forEach(p=>io2.observe(p.d));
-const $=id=>document.getElementById(id);
+
 $('undo').onclick=()=>{const P=pages[activePage];P.strokes.pop();P.redraw();store[activePage]=P.strokes;saveAll()};
 $('clear').onclick=()=>{const P=pages[activePage];if(P.strokes.length&&confirm('تمسحي كتابتك في الصفحة دي؟')){P.strokes=[];P.redraw();store[activePage]=[];saveAll()}};
 $('mode').onclick=()=>{draw=!draw;$('mode').textContent=draw?'✍️ كتابة':'🖐 تمرير';$('mode').classList.toggle('on',draw);document.body.classList.toggle('scroll',!draw)};
+const setSnap=v=>{snap=v;$('snap').classList.toggle('on',snap);try{localStorage.setItem(SKEY,snap?'1':'0')}catch(e){}if(snap)pages.forEach(p=>p.loaded&&buildGuide(p))};
+$('snap').onclick=()=>setSnap(!snap);setSnap(snap);
 document.querySelectorAll('.sw').forEach(b=>b.onclick=()=>{color=b.dataset.c;document.querySelectorAll('.sw').forEach(x=>x.classList.toggle('on',x==b))});
-const h=parseInt(location.hash.slice(1));if(h>=1&&h<=N)setTimeout(()=>pages[h-1].d.scrollIntoView(),50);
+const h=parseInt(location.hash.slice(1));if(h>=1&&h<=N)setTimeout(()=>pages[h-1].d.scrollIntoView(),60);
 </script></body></html>
